@@ -1,0 +1,31 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+# HttpArena Vagrant Config File
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "cloud-image/ubuntu-24.04"
+  #config.vm.box = "local/ubuntu-24.04"
+  #config.vm.box = "local/http-arena"
+
+  ENV['LC_ALL']="en_US.UTF-8"
+  
+  # VM config
+  config.vm.provider "virtualbox" do |vb|
+    # CPU core
+    vb.cpus = 4
+    # Memory 8GB
+    vb.memory = 8192
+    vb.customize ["modifyvm", :id, "--nested-hw-virt", "on"]
+    vb.name = "httparena-benchmark"
+  end
+
+  config.vm.network "forwarded_port", guest: 8080, host: 8080
+  config.vm.synced_folder "../..", "/home/vagrant/HttpArena"
+  
+  # Optional: enabled GUI
+  # config.vm.provider "virtualbox" do |vb|
+  #   vb.gui = true
+  # end
+
+end
