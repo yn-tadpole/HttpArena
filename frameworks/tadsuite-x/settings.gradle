@@ -1,0 +1,28 @@
+/**
+ * EN: Define the plugin download address <br/>
+ * CN: 定义插件下载地址
+ */
+pluginManagement {
+    repositories {
+        mavenLocal()
+        maven {url 'https://maven.aliyun.com/repository/public'}
+        maven {url 'https://maven.aliyun.com/repository/spring'}
+        maven {url 'https://maven.aliyun.com/repository/spring-plugin'}
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'benchmark-application'
+
+
+/**
+ * CN: 源码方式引用Tadsuite.x依赖  <br/>
+ *     1. 检出Tadsuite.x项目源码至特定的目录  <br/>
+ *     2. 引用项目中的dev.gradle文件  <br/>
+ *
+ * EN: Source code mode to reference Tadsuite.x dependencies  <br/>
+ *     1. Check out the Tadsuite.x project source code to a directory  <br/>
+ *     2. Reference the dev.gradle file in the project
+ */
+ext.TADSUITE_X_FRAMEWORK = 'D:/Development/tadsuite.x/framework'
+apply from: ext.TADSUITE_X_FRAMEWORK+'/dev.gradle'

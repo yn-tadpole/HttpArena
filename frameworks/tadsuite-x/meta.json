@@ -1,0 +1,27 @@
+{
+  "display_name": "Tadsuite.x",
+  "language": "Java",
+  "type": "production",
+  "engine": "vertx",
+  "description": "Tadsuite.x with embedded Vert.x on JDK 25 with virtual threads.",
+  "repo": "https://github.com/tadsuite-x/main",
+  "enabled": true,
+  "tests": [
+    "baseline",
+    "limited-conn",
+    "pipelined",
+    "json",
+    "json-comp",
+    "json-tls",
+    "upload",
+    "static",
+    "async-db",
+    "api-4",
+    "api-16",
+    "baseline-h2",
+    "static-h2",
+    "echo-ws",
+    "echo-ws-pipeline"
+  ],
+  "maintainers": ['Tadsuite.x team']
+}

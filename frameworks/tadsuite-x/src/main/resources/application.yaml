@@ -1,0 +1,21 @@
+tadsuite-x:
+  app:               # 应用的基本信息
+    id: benchmark-application 
+    title: Tadsuite.x Framework Benchmark 
+    module-id:           # 应用的模块ID（可选配置项）
+    module-title:        # 应用的模块标题（可选配置项）
+    
+  key-config:            # 应用程序的密钥配置（可选配置项）
+    algo:                   # 程序密钥的算法（sm2/rsa，默认为sm2）
+    public-key:             # 应用程序的公钥
+    private-key:            # 应用程序的私钥
+    trust-authority-key:    # 密钥签名者（权威第三方）的公钥
+    signature:              # 权威第三方的签名（密钥签名者使用自己的私钥对“应用ID.模块ID.公钥”进行签名）
+  
+  logging:               # 日志配置
+    level: debug
+    store-type: file
+    
+  web:                   # Web配置
+    server:
+      port: 8080
