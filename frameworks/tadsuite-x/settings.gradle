@@ -12,7 +12,7 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'benchmark-application'
+rootProject.name = 'tadsuite-x-benchmark'
 
 
 /**
@@ -24,5 +24,5 @@ rootProject.name = 'benchmark-application'
  *     1. Check out the Tadsuite.x project source code to a directory  <br/>
  *     2. Reference the dev.gradle file in the project
  */
-ext.TADSUITE_X_FRAMEWORK = 'D:/Development/tadsuite.x/framework'
+ext.TADSUITE_X_FRAMEWORK = System.getenv('TADSUITE_HOME') != null ? System.getenv('TADSUITE_HOME')+'/framework' : 'D:/Development/tadsuite.x/framework'
 apply from: ext.TADSUITE_X_FRAMEWORK+'/dev.gradle'

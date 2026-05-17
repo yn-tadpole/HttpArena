@@ -20,7 +20,11 @@ Vagrant.configure("2") do |config|
     vb.name = "httparena-benchmark"
   end
 
-  config.vm.network "forwarded_port", guest: 8080, host: 8080
+  # Hugo port
+  config.vm.network "forwarded_port", guest: 1313, host: 1313
+  # PostgreSQL port
+  config.vm.network "forwarded_port", guest: 5432, host: 5432
+  
   config.vm.synced_folder "../..", "/home/vagrant/HttpArena"
   
   # Optional: enabled GUI

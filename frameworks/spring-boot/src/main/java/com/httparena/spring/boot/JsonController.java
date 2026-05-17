@@ -19,7 +19,7 @@ public class JsonController {
     private final List<Item> items;
 
     public JsonController(JsonMapper jsonMapper) {
-        items = jsonMapper.readValue(Paths.get("/data/dataset.json"), new TypeReference<>() {});
+        items = jsonMapper.readValue(Paths.get("data/dataset.json"), new TypeReference<>() {});
     }
 
     @GetMapping(path = "/{count}", produces = MediaType.APPLICATION_JSON_VALUE)

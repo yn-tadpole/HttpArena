@@ -5,6 +5,16 @@ ARG GCANNON_REF=main
 # stale git-clone layer. Without this, edits pushed to the gcannon repo
 # are invisible until the user manually runs --no-cache.
 ARG CACHE_BUST=0
+
+RUN rm -rf /etc/apt/sources.list
+RUN rm -rf /etc/apt/sources.list.d/*.list
+RUN rm -rf /etc/apt/sources.list.d/*.sources
+COPY sources.list /etc/apt/sources.list
+
+RUN apt-get update && apt-get install -y ca-certificates
+
+RUN echo 'Acquire::https::Verify-Peer "false";' > /etc/apt/apt.conf.d/99no-ssl
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
         gcc libc6-dev make git ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /deps

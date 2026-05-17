@@ -11,6 +11,16 @@
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
+
+RUN rm -rf /etc/apt/sources.list
+RUN rm -rf /etc/apt/sources.list.d/*.list
+RUN rm -rf /etc/apt/sources.list.d/*.sources
+COPY sources.list /etc/apt/sources.list
+
+RUN echo 'Acquire::https::Verify-Peer "false";' > /etc/apt/apt.conf.d/99no-ssl
+
+RUN apt-get update && apt-get install -y ca-certificates
+
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         nghttp2-client ca-certificates \

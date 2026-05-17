@@ -1,9 +1,13 @@
 FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /app
+
+COPY settings.xml /usr/share/maven/conf/
+
 COPY pom.xml .
-RUN mvn dependency:go-offline -q
+
+RUN mvn dependency:go-offline
 COPY src ./src
-RUN mvn package -DskipTests -q
+RUN mvn package -DskipTests
 
 FROM eclipse-temurin:25-jre
 WORKDIR /app

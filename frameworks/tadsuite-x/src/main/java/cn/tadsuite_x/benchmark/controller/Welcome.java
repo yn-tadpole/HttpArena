@@ -10,6 +10,6 @@ public class Welcome {
 
     @WebFunction
     public String execute() {
-        return "Welcome to demo-application";
+        return "Welcome to Tadsuite.x Framework Benchmark";
     }
 }
